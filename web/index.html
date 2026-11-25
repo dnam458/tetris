@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d14">
+  <title>Neon Blocks — Tetris</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Blocks 홈"><span class="brand-mark">▦</span><span>NEON<span class="brand-accent">BLOCKS</span></span></a>
+      <div class="top-status"><span class="live-dot"></span> ARCADE MODE <span class="status-divider">/</span> LOCAL GAME</div>
+      <button class="icon-button sound-toggle" id="sound-toggle" aria-label="효과음 켜기 또는 끄기" title="효과음">♪</button>
+    </header>
+
+    <section class="game-layout" aria-label="테트리스 게임">
+      <aside class="side-panel left-panel">
+        <div class="panel-label">HOLD <span>01</span></div>
+        <div class="preview-box"><canvas id="hold-canvas" width="144" height="104" aria-label="홀드 블록"></canvas><span class="empty-hold" id="hold-empty">EMPTY</span></div>
+        <div class="side-tip"><kbd>C</kbd> 또는 <kbd>Shift</kbd><br>블록 보관</div>
+        <div class="mini-card"><div class="panel-label">BEST SCORE</div><div class="best-value" id="best-score">000000</div><div class="best-caption">THIS DEVICE</div></div>
+      </aside>
+
+      <section class="center-column">
+        <div class="game-heading"><div><div class="eyebrow">CLASSIC • 10 × 20</div><h1>NEON <span>BLOCKS</span></h1></div><div class="level-pill"><span class="level-dot"></span> LEVEL <b id="level">01</b></div></div>
+        <div class="board-wrap">
+          <div class="board-frame"><canvas id="game-canvas" width="300" height="600" aria-label="테트리스 보드"></canvas><div class="game-overlay" id="overlay"><div class="overlay-grid"></div><div class="overlay-content"><div class="overlay-kicker" id="overlay-kicker">READY?</div><h2 id="overlay-title">READY PLAYER<br><span>ONE</span></h2><p id="overlay-text">블록을 쌓고, 라인을 지우세요.</p><button class="primary-button" id="main-button"><span>▶</span> 게임 시작</button><div class="overlay-foot">PRESS <kbd>ENTER</kbd> TO START</div></div></div><div class="clear-flash" id="clear-flash"></div></div></div>
+        <div class="mobile-controls" aria-label="터치 조작"><button data-action="left" aria-label="왼쪽">←</button><button data-action="rotate" aria-label="회전">↻</button><button data-action="right" aria-label="오른쪽">→</button><button data-action="down" aria-label="아래">↓</button><button data-action="drop" class="drop-control" aria-label="하드 드롭">DROP</button></div>
+        <div class="keyboard-hint"><span><kbd>←</kbd><kbd>→</kbd> 이동</span><span><kbd>↑</kbd> 회전</span><span><kbd>SPACE</kbd> 하드 드롭</span><span><kbd>P</kbd> 일시정지</span></div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-label">UP NEXT <span>02</span></div>
+        <div class="preview-box next-box"><canvas id="next-canvas" width="144" height="224" aria-label="다음 블록"></canvas></div>
+        <div class="score-card"><div class="panel-label">SCORE</div><div class="score-value" id="score">000000</div><div class="score-divider"></div><div class="stat-row"><span>LINES</span><b id="lines">00</b></div><div class="stat-row"><span>LEVEL</span><b id="side-level">01</b></div></div>
+        <div class="side-tip">클리어 라인 수에 따라<br>낙하 속도가 빨라집니다.</div>
+      </aside>
+    </section>
+    <footer class="footer"><span>© NEON BLOCKS</span><span>BUILT FOR ONE MORE ROUND <i>✦</i></span><button id="restart-button">↻ 다시 시작</button></footer>
+  </main>
+  <script src="/static/game.js" defer></script>
+</body>
+</html>
